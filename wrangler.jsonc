@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-30",
+  // Test address only. The custom domain is added later, as its own step.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    // Everything except /api/* is served as a static file.
+    "run_worker_first": ["/api/*"]
+  },
+  // This binding can only ever send to this one address.
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "contact@cybersorcerer.tech" }
+  ],
+  "vars": {
+    "CONTACT_FROM": "website@forms.cybersorcerer.tech",
+    "CONTACT_TO": "contact@cybersorcerer.tech"
+  },
+  "observability": { "enabled": true }
+  // TURNSTILE_SECRET_KEY is a secret: set it in the Cloudflare dashboard, never here.
+}
