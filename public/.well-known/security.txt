@@ -1,0 +1,5 @@
+# Found a security problem with this site? Please tell me. (Format: RFC 9116)
+Contact: https://cybersorcerer.tech/contact/
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://cybersorcerer.tech/.well-known/security.txt
