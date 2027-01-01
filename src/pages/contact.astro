@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+
+// The site key is public by design. The matching secret key lives only in Cloudflare.
+const siteKey = '0x4AAAAAAGcEifZo_gD1mUpd';
+---
+
+<Base title="Contact" description="Send Brandon Amundson a message.">
+  <script is:inline slot="head" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <div class="wrap page">
+    <h1>Contact me</h1>
+    <form id="contact-form" action="/api/contact" method="post">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="100" required />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="8" maxlength="5000" required></textarea>
+      </div>
+      <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark"></div>
+      <button class="button" type="submit">Send message</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const button = form.querySelector('button')!;
+  const status = document.querySelector('#form-status')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      status.textContent = result.message;
+      if (response.ok) form.reset();
+    } catch {
+      status.textContent = 'Your message could not be sent. Please try again.';
+    }
+    // Each spam-check token works only once.
+    (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
+    button.disabled = false;
+  });
+</script>
+
+<style>
+  .page { display: flex; flex-direction: column; gap: 40px; padding-block: 48px 88px; }
+  form { max-width: 620px; display: flex; flex-direction: column; gap: 24px; }
+  label { display: block; margin-bottom: 6px; font-weight: 700; }
+  input, textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--edge); border-radius: 3px; background: var(--panel); color: var(--text); font: 400 20px/1.4 'Alegreya Sans', sans-serif; }
+  textarea { resize: vertical; }
+  .button { align-self: flex-start; }
+</style>

@@ -1,0 +1,68 @@
+---
+// The skill circle. Each point is a skill; each project lights the skills it used.
+const points = [
+  { x: 260, y: 70, label: 'OSINT', lx: 260, ly: 38, anchor: 'middle' },
+  { x: 408.5, y: 141.5, label: 'Network defense', lx: 436, ly: 132, anchor: 'start' },
+  { x: 445.2, y: 302.3, label: 'Scripting', lx: 482, ly: 309, anchor: 'start' },
+  { x: 342.4, y: 431.2, label: 'C# and SQL', lx: 362, ly: 482, anchor: 'start' },
+  { x: 177.6, y: 431.2, label: 'React Native', lx: 158, ly: 482, anchor: 'end' },
+  { x: 74.8, y: 302.3, label: "Ren'Py", lx: 38, ly: 309, anchor: 'end' },
+  { x: 111.5, y: 141.5, label: 'Scam tactics', lx: 84, ly: 132, anchor: 'end' },
+];
+const projects = [
+  { label: 'Hack Me Not', skills: [5, 6] },
+  { label: 'Cyber defense', skills: [1, 2] },
+  { label: 'Mobile and web', skills: [3, 4] },
+  { label: 'OSINT', skills: [0] },
+];
+const shape = (skills: number[]) => `M260 260L${skills.map((i) => `${points[i].x} ${points[i].y}`).join('L')}Z`;
+const first = projects[0];
+---
+
+<div class="sigil">
+  <svg viewBox="-60 10 690 500" role="img" aria-label={`A magic circle drawn as a network diagram. Its points are ${points.map((p) => p.label).join(', ')}.`}>
+    <g class="lines">
+      <circle cx="260" cy="260" r="212"></circle>
+      <circle cx="260" cy="260" r="190"></circle>
+      <circle cx="260" cy="260" r="84"></circle>
+      <path d="M260 70L445.2 302.3L177.6 431.2L111.5 141.5L408.5 141.5L342.4 431.2L74.8 302.3Z"></path>
+      <path stroke-dasharray="2 7" d="M260 70L408.5 141.5L445.2 302.3L342.4 431.2L177.6 431.2L74.8 302.3L111.5 141.5Z"></path>
+    </g>
+    <path class="shape" d={shape(first.skills)}></path>
+    <circle class="core" cx="260" cy="260" r="11"></circle>
+    {points.map((p, i) => <circle class:list={['point', { lit: first.skills.includes(i) }]} cx={p.x} cy={p.y} r="10"></circle>)}
+    {points.map((p) => <text x={p.lx} y={p.ly} text-anchor={p.anchor}>{p.label}</text>)}
+  </svg>
+  <div class="picks" role="group" aria-label="Show the skills behind a project">
+    {projects.map((p, i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-skills={p.skills.join(' ')} data-shape={shape(p.skills)}>{p.label}</button>
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector('.sigil')!;
+  const buttons = root.querySelectorAll('button');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      root.querySelector('.shape')!.setAttribute('d', button.dataset.shape!);
+      const skills = button.dataset.skills!.split(' ');
+      root.querySelectorAll('.point').forEach((point, i) => point.classList.toggle('lit', skills.includes(String(i))));
+    }),
+  );
+</script>
+
+<style>
+  .sigil { display: flex; flex-direction: column; gap: 12px; }
+  svg { width: 100%; height: auto; display: block; }
+  .lines { fill: none; stroke: var(--line); stroke-width: 1.2; }
+  .shape { fill: var(--gold); fill-opacity: 0.16; stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; }
+  .core, .point.lit { fill: var(--gold); }
+  .point { fill: var(--ground); stroke: var(--gold); stroke-width: 2; }
+  text { fill: var(--text); font: 500 26px 'Alegreya Sans', sans-serif; }
+  .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  button { min-height: 44px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 3px; background: transparent; color: var(--text); font: 500 18px 'Alegreya Sans', sans-serif; cursor: pointer; }
+  button:hover { border-color: var(--gold); }
+  button[aria-pressed='true'] { background: var(--gold); border-color: var(--gold); color: var(--ground); }
+</style>

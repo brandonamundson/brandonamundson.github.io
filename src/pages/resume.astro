@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+
+const jobs = [
+  {
+    title: 'IT Technician', place: 'Security First Bank, Rapid City, SD', dates: 'June 2023 to present',
+    points: [
+      'Maintain, diagnose and repair computer hardware, peripherals and software at several locations.',
+      'Track and document support requests in a help desk system, and keep user documentation up to date.',
+      'Produce reports and metrics on security events and support requests.',
+      'Take part in business continuity and disaster recovery planning, testing and training.',
+      'Help the bank comply with BSA/AML policies and procedures.',
+    ],
+  },
+  {
+    title: 'Level II Support Engineer', place: 'Strat Tech Solutions, Phoenix, AZ', dates: 'March 2023 to July 2023',
+    points: [
+      'Resolved client incidents and requests while keeping clients informed.',
+      'Installed, upgraded and maintained operating systems, software and hardware.',
+      'Assessed client needs and recommended the proper resources.',
+    ],
+  },
+  {
+    title: 'IT Help Desk Technician', place: 'Modern Vascular, Phoenix, AZ', dates: 'August 2022 to February 2023',
+    points: [
+      'Served as the main IT help desk contact for all locations.',
+      'Fixed issues to the standards and service levels set by IT management, and escalated when needed.',
+    ],
+  },
+  {
+    title: 'Store Supervisor', place: 'OfficeMax and Office Depot, Tempe, AZ and Rapid City, SD', dates: 'June 2014 to September 2022',
+    points: [
+      'Trained and coached associates, including the tech services team.',
+      'Supported management with cash handling reviews, loss prevention and daily operations.',
+    ],
+  },
+  {
+    title: 'Office Manager', place: 'Reber Sanitation, Rapid City, SD', dates: 'September 2017 to December 2019',
+    points: [
+      'Managed the client database, scheduling, deposits and collections.',
+      'Set up new computer systems and fixed software and hardware problems.',
+    ],
+  },
+];
+const skills = [
+  { title: 'Administration', items: 'Microsoft 365, Windows Server, Windows troubleshooting, remote access software, drive imaging and wiping, virtual machines' },
+  { title: 'Programming', items: 'PowerShell, C#, C++, React Native, SQL' },
+];
+---
+
+<Base title="Resume" description="Resume of Brandon Amundson: IT technician with a background in computer science and network security.">
+  <div class="wrap page">
+    <h1>Resume</h1>
+    <section>
+      <h2>Experience</h2>
+      <div class="entries">
+        {jobs.map((job) => (
+          <article>
+            <h3>{job.title}</h3>
+            <p class="meta">{job.place}<br />{job.dates}</p>
+            <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="entries">
+        <article>
+          <h3>Computer science and network security majors</h3>
+          <p class="meta">University of Advancing Technology, Tempe, AZ<br />Graduated December 2022</p>
+          <p><a href="/degree-objectives/">See my degree objectives and the work behind them</a></p>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <div class="entries">
+        {skills.map((s) => <article><h3>{s.title}</h3><p>{s.items}</p></article>)}
+      </div>
+    </section>
+    <section>
+      <h2>Recognition</h2>
+      <div class="entries">
+        <article><h3>US Cyber Open 2024</h3><p>Competitive CTF participant. <a href="https://badgr.com/public/assertions/8ufJhwfzQqy3gFd-IVfqCw">View the badge</a></p></article>
+        <article><h3>Continuing Education</h3><p>Event Certificates <a href="https://www.credential.net/profile/brandonamundson582738/wallet">View my credentials</a></p></article>
+		<article><h3>CompTIA Security+</h3><p>Certificate Badge <a href="https://www.credly.com/badges/af7627b0-55f1-44f2-8056-017f26086baf/embedded">Verify my credential</a></p></article>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { display: flex; flex-direction: column; gap: 56px; padding-block: 48px 88px; }
+  section { display: flex; flex-wrap: wrap; gap: 24px 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+  h2 { flex: 1 1 240px; }
+  .entries { flex: 3 1 min(100%, 560px); min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+  .meta, li { color: var(--soft); }
+  ul { margin-top: 10px; padding-left: 22px; max-width: 700px; }
+  li + li { margin-top: 6px; }
+  @media print {
+    .page { gap: 24px; padding-block: 0; }
+    article { break-inside: avoid; }
+  }
+</style>

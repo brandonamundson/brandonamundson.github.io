@@ -1,0 +1,32 @@
+---
+const links = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+  { href: '/resume/', label: 'Resume' },
+  { href: '/contact/', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="wrap">
+  <a class="home" href="/">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="17" cy="17" r="15"></circle>
+      <path d="M17 2L31.6 20.3L10.5 30.5L5.3 7.7L28.7 7.7L23.5 30.5L2.4 20.3Z"></path>
+    </svg>
+    Brandon Amundson
+  </a>
+  <nav aria-label="Main">
+    {links.map(({ href, label }) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+  </nav>
+</header>
+
+<style>
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 24px; }
+  a { display: flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+  a:hover { color: var(--gold); }
+  .home { gap: 12px; font: 500 26px 'Grenze', serif; }
+  .home svg { color: var(--gold); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 5vw, 28px); }
+  nav [aria-current] { color: var(--gold); text-decoration: underline; text-underline-offset: 6px; }
+</style>

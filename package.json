@@ -1,0 +1,26 @@
+{
+  "name": "stellar-shell",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.2",
+    "@fontsource/grenze": "^6.0.2",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261217.1": true,
+    "esbuild@0.28.2": true
+  }
+}

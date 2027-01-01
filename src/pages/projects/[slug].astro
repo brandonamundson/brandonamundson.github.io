@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: all[(i + 1) % all.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { title, summary, tools, context, links, documents, images } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+  <div class="wrap intro">
+    <h1>{title}</h1>
+    <p class="lead">{summary}</p>
+  </div>
+
+  {images.length > 0 && (
+    <div class="gallery">
+      <div class="wrap">
+        {images.map(({ src, alt }) => <a href={src.src}><Image src={src} alt={`${alt}. Opens the full-size image.`} /></a>)}
+      </div>
+    </div>
+  )}
+
+  <div class="wrap body">
+    <article><Content /></article>
+    <aside aria-label="Project details">
+      <dl>
+        <div><dt>Made for</dt><dd>{context}</dd></div>
+        <div><dt>Tools and skills</dt><dd>{tools.join(', ')}</dd></div>
+      </dl>
+      {links.length > 0 && <ul>{links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
+      {documents.length > 0 && (
+        <div>
+          <h2>Downloads</h2>
+          <ul>{documents.map((d) => <li><a href={`/documents/${d.file}`} download>{d.label}</a></li>)}</ul>
+        </div>
+      )}
+    </aside>
+  </div>
+
+  <a class="panel next" href={`/projects/${next.id}/`}>
+    <span class="wrap"><span>Next project</span><strong>{next.data.title}</strong></span>
+  </a>
+</Base>
+
+<style>
+  .intro { display: flex; flex-direction: column; gap: 20px; padding-block: 48px 56px; }
+  .gallery { background: var(--deep); }
+  .gallery .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding-block: 48px; }
+  .gallery a { display: block; }
+  .gallery img { max-height: 500px; width: auto; object-fit: contain; }
+  .body { display: flex; flex-wrap: wrap; gap: 48px 72px; padding-block: 72px; }
+  article { flex: 999 1 min(100%, 520px); min-width: 0; }
+  article :global(*) { max-width: 660px; }
+  article :global(h2) { margin: 40px 0 12px; }
+  article :global(h2:first-child) { margin-top: 0; }
+  article :global(p), article :global(ul) { font-size: 22px; color: var(--soft); }
+  article :global(p + p) { margin-top: 16px; }
+  aside { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  dl { display: flex; flex-direction: column; gap: 16px; }
+  dt { color: var(--soft); }
+  dd { font-weight: 700; }
+  aside h2 { font-size: 28px; margin-bottom: 4px; }
+  aside ul { list-style: none; padding: 0; }
+  aside li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .next { display: block; color: var(--soft); text-decoration: none; }
+  .next .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; padding-block: 48px; }
+  .next strong { font: 500 38px/1.1 'Grenze', serif; color: var(--text); }
+  .next:hover strong { color: var(--gold); }
+</style>
