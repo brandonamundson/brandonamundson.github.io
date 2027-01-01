@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { title: 'Security', items: all.filter((p) => p.data.area === 'security') },
+  { title: 'Software', items: all.filter((p) => p.data.area === 'software') },
+];
+---
+
+<Base title="Projects" description="Security and software projects by Brandon Amundson, from network defense to mobile apps.">
+  <div class="wrap page">
+    <h1>Projects</h1>
+    {groups.map((group) => (
+      <section class="stack">
+        <h2>{group.title}</h2>
+        <ul class="project-list">
+          {group.items.map(({ id, data }) => (
+            <li><a href={`/projects/${id}/`}><h3>{data.title}</h3><p>{data.summary}</p></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page { display: flex; flex-direction: column; gap: 64px; padding-block: 48px 88px; }
+</style>

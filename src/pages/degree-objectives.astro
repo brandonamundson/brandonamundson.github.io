@@ -1,0 +1,144 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', { eager: true });
+const image = (name: string) => files[`../assets/projects/${name}.png`].default;
+
+const majors = [
+  {
+    title: 'Advancing computer science',
+    objectives: [
+      {
+        text: 'Follow a software development process to analyze a problem, and to design, build, and test software solutions.',
+        work: [
+          { image: 'books-er-diagram', caption: 'ER diagram of a book database', project: 'database-design' },
+          { image: 'company-er-diagram', caption: 'ER diagram of a company', project: 'database-design' },
+        ],
+      },
+      {
+        text: 'Demonstrate software development skills using more than one programming language and development environment.',
+        work: [
+          { image: 'farming-sim', caption: 'React Native farming simulation', project: 'mobile-apps' },
+          { image: 'smart-pointers', caption: 'C++ program about smart pointers', project: 'cpp-fundamentals' },
+        ],
+      },
+      {
+        text: 'Design and implement software solutions across multiple platforms.',
+        work: [
+          { image: 'clock', caption: 'React Native mobile clock', project: 'mobile-apps' },
+          { image: 'web-browser', caption: 'C# desktop web browser', project: 'web-browser' },
+        ],
+      },
+      {
+        text: 'Design and implement software solutions for mobile devices or embedded systems.',
+        work: [
+          { image: 'mars-sim', caption: 'Mars simulator with buttons for mobile', project: 'mobile-apps' },
+          { image: 'mars-sim-map', caption: 'Mars simulator with mapping for mobile', project: 'mobile-apps' },
+        ],
+      },
+      {
+        text: 'Document the planning and development of software applications using industry standard tools, techniques, and processes.',
+        work: [
+          { image: 'database-schema', caption: 'ER diagram created in MySQL Workbench', project: 'database-design' },
+          { image: 'sql-workbench', caption: 'Updating tables in MySQL Workbench', project: 'database-design' },
+        ],
+      },
+      {
+        text: 'Within software solutions describe, implement and analyze data structure techniques such as lists, trees, hash tables, graphs, along with sorting and searching algorithms.',
+        work: [
+          { image: 'linked-list-code', caption: 'Linked list implementation', project: 'cpp-fundamentals' },
+          { image: 'hash-table-code', caption: 'Hash table implementation', project: 'cpp-fundamentals' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Network security',
+    objectives: [
+      {
+        text: 'Create a network infrastructure design communications document that includes identified hardware components, connections to outside world, identified physical layer connectivity (media) and addressing, including operational and security components in the design.',
+        work: [
+          { image: 'voip-network', caption: 'Network diagram with its devices and addressing', project: 'network-design' },
+          { image: 'mobile-network', caption: 'Mobile network infrastructure design', project: 'network-design' },
+        ],
+      },
+      {
+        text: 'Install, configure and test security hardware and software tools with supporting documentation such as port scanners, vulnerability detection systems, intrusion detection systems, firewalls, system hardening, anti-virus tools, patch management, auditing and assessment.',
+        work: [
+          { image: 'group-policy', caption: 'Group policy objects that improve security', project: 'windows-administration' },
+          { image: 'security-policies', caption: 'Active Directory users and security policies', project: 'windows-administration' },
+        ],
+      },
+      {
+        text: 'Construct, implement and document a script or a program to automate a security-related process or other tasks such as installation, administration, management, mapping resources, logon scripts, patch management, updates, auditing, analysis and assessment.',
+        work: [
+          { image: 'disabled-users-script', caption: 'Script that lists disabled users', project: 'powershell-automation' },
+          { image: 'remove-users-script', caption: 'Script that removes disabled users after 30 days', project: 'powershell-automation' },
+        ],
+      },
+      {
+        text: 'Create a policy or procedure that addresses events such as: a disaster recovery plan, a business continuity plan, an incident response policy, an acceptable usage document, an information security policy, a physical security policy, assessments or troubleshooting procedures.',
+        work: [
+          { image: 'defining-risk', caption: 'Information security risk assessment', project: 'security-planning' },
+          { image: 'security-principles', caption: 'Putting security principles into practice', project: 'security-planning' },
+        ],
+      },
+      {
+        text: 'Develop a research report or implementation plan concerning legal and ethical best practices and mandated requirements that pertain to information security.',
+        work: [
+          { image: 'security-principles-plan', caption: 'Implementation plan for security requirements', project: 'security-planning' },
+          { image: 'security-plan', caption: 'Security program implementation plan', project: 'security-planning' },
+        ],
+      },
+      {
+        text: 'Research, document, test and evaluate several current industry information security based threats, risks, malicious activities, covert methodology, encryption technologies, mitigation techniques or unconventional tactics to prevent loss of sensitive information and data confidentiality, integrity and availability.',
+        work: [
+          { image: 'rdp-exploit', caption: 'Research on RDP attacks', project: 'security-planning' },
+          { image: 'attacktive-directory', caption: 'Testing Active Directory risks', project: 'active-directory-attack' },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<Base title="Degree objectives" description="The objectives of Brandon Amundson's computer science and network security majors, with the work that met each one.">
+  <div class="wrap page">
+    <div class="stack">
+      <h1>Degree objectives</h1>
+      <p class="lead">What my two majors at the University of Advancing Technology asked for, and the work I did to meet each objective.</p>
+    </div>
+    {majors.map((major) => (
+      <section>
+        <h2>{major.title}</h2>
+        <ol>
+          {major.objectives.map((o) => (
+            <li>
+              <p>{o.text}</p>
+              <div class="work">
+                {o.work.map((w) => (
+                  <a href={`/projects/${w.project}/`}>
+                    <Image src={image(w.image)} alt="" width={560} />
+                    <span>{w.caption}</span>
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page { display: flex; flex-direction: column; gap: 72px; padding-block: 48px 88px; }
+  ol { margin: 24px 0 0; padding: 0; list-style-position: inside; }
+  li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px 48px; padding-block: 32px; border-top: 1px solid var(--line); }
+  li p { max-width: 560px; font-size: 21px; color: var(--soft); }
+  .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px; }
+  .work a { display: flex; flex-direction: column; gap: 10px; line-height: 1.35; }
+  .work img { width: 100%; height: 170px; object-fit: cover; object-position: top; background: var(--deep); border: 1px solid var(--line); }
+</style>

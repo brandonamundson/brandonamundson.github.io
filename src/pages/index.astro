@@ -1,112 +1,60 @@
 ---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Sigil from '../components/Sigil.astro';
+
+const featured = ['powershell-automation', 'cyber-defense-competition', 'mobile-apps', 'open-source-intelligence'];
+const all = await getCollection('projects');
+const projects = featured.map((id) => all.find((p) => p.id === id)!);
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" href="/favicon.ico">
-    <title>Website Coming Soon</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 650px;
-            padding: 40px 20px;
-        }
-
-        .icon {
-            font-size: 55px;
-            color: #00bcd4;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: 42px;
-            margin-bottom: 20px;
-            letter-spacing: 2px;
-        }
-
-        p {
-            font-size: 18px;
-            line-height: 1.7;
-            color: #b8c4d6;
-            margin-bottom: 15px;
-        }
-
-        .status {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 10px 22px;
-            border: 1px solid #00bcd4;
-            border-radius: 25px;
-            color: #00bcd4;
-            font-size: 13px;
-            letter-spacing: 2px;
-        }
-
-        footer {
-            position: absolute;
-            bottom: 20px;
-            color: #718096;
-            font-size: 12px;
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 30px;
-            }
-
-            p {
-                font-size: 16px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="container">
-        <div class="icon">&#9881;</div>
-
-        <h1>UNDER CONSTRUCTION</h1>
-
-        <p>
-            We're working behind the scenes to build
-            something innovative.
-        </p>
-
-        <p>
-            Our new site will be launching soon.
-            Check back for updates!
-        </p>
-
-        <div class="status">
-            <span>&#9679;</span> WEBSITE IN DEVELOPMENT
-        </div>
+<Base title="Brandon Amundson" description="Brandon Amundson works in IT in Rapid City, South Dakota, with a background in computer science and network security.">
+  <section class="wrap hero">
+    <div class="stack">
+      <h1>I defend networks and write software.</h1>
+      <p class="lead">I work in IT for a bank in Rapid City, with a background in computer science and network security.</p>
+      <div class="row">
+        <a class="button" href="/projects/">See my projects</a>
+        <a class="button quiet" href="/resume/">Read my resume</a>
+      </div>
     </div>
+    <Sigil />
+  </section>
 
-    <footer>
-        &copy; All Rights Reserved.
-    </footer>
+  <section class="panel section">
+    <div class="wrap projects">
+      <div class="feature">
+        <figure>
+          <blockquote>
+            <p>Hello, I am calling you from Microsoft Tech Support.</p>
+            <p>We have detected a virus on your computer.</p>
+          </blockquote>
+          <figcaption>The caller's first lines in Hack Me Not</figcaption>
+        </figure>
+        <div class="stack">
+          <h2>Hack Me Not</h2>
+          <p class="lead">A visual novel that teaches people to spot tech support scams. I made it because my grandmother kept falling for them.</p>
+          <a class="more" href="/projects/hack-me-not/">Read about Hack Me Not</a>
+        </div>
+      </div>
+      <ul class="project-list">
+        {projects.map(({ id, data }) => (
+          <li><a href={`/projects/${id}/`}><h3>{data.title}</h3><p>{data.summary}</p></a></li>
+        ))}
+      </ul>
+      <a class="more" href="/projects/">See all {all.length} projects</a>
+    </div>
+  </section>
+</Base>
 
-</body>
-</html>
+<style>
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); align-items: center; gap: 48px; padding-block: 40px 88px; }
+  .hero .lead { max-width: 480px; }
+  .projects { display: flex; flex-direction: column; gap: 48px; }
+  .feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); align-items: center; gap: 48px; }
+  figure { margin: 0; padding: 40px 32px 24px; background: var(--deep); }
+  blockquote { margin: 0; padding: 24px; border: 1px solid var(--edge); font-size: 24px; line-height: 1.4; }
+  blockquote p + p { margin-top: 12px; }
+  figcaption { margin-top: 16px; color: var(--soft); }
+  .more { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; font-weight: 700; }
+</style>

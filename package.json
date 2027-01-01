@@ -12,12 +12,15 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.2",
+    "@fontsource/grenze": "^6.0.2",
     "astro": "^7.5.5"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"
   },
   "allowScripts": {
-    "workerd@1.20261217.1": true
+    "workerd@1.20261217.1": true,
+    "esbuild@0.28.2": true
   }
 }

@@ -9,7 +9,9 @@
   "assets": {
     "directory": "./dist",
     // Everything except /api/* is served as a static file.
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    // Unknown addresses get the site's own "page not found" page.
+    "not_found_handling": "404-page"
   },
   // This binding can only ever send to this one address.
   "send_email": [
